@@ -1,0 +1,26 @@
+[
+  {
+    "id": "e1",
+    "nombre": "María",
+    "apellido": "Castro",
+    "activo": true
+  },
+  {
+    "id": "e2",
+    "nombre": "Valeria",
+    "apellido": "Pérez",
+    "activo": true
+  },
+  {
+    "id": "e5",
+    "nombre": " Ana ",
+    "apellido": "López",
+    "activo": true
+  },
+  {
+    "id": "e6",
+    "nombre": "",
+    "apellido": "",
+    "activo": true
+  }
+]

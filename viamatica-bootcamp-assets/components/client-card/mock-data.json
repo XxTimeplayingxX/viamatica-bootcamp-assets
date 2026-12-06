@@ -1,0 +1,62 @@
+[
+    {
+      id: 'c-chubb',
+      nombre: 'Chubb',
+      tipo: 'Seguros',
+      colaboradores: [
+        {
+          id: 'e1',
+          nombre: 'María',
+          apellido: 'Castro',
+          activo: true,
+          rol: 'Full Stack Developer'
+        },
+        {
+          id: 'e2',
+          nombre: 'Valeria',
+          apellido: 'Pérez',
+          activo: true,
+          rol: 'Data Engineer'
+        },
+      ],
+      fechaVencimiento: '2026-12-25',
+    },
+    {
+      id: 'c-demo',
+      nombre: 'Empresa Demo',
+      tipo: 'Tecnología',
+      colaboradores: [],
+      roles: [],
+      fechaVencimiento: '2027-02-16',
+    },
+    {
+      id: 'c-vencido',
+      nombre: 'Cliente de prueba',
+      tipo: 'Retail',
+      colaboradores: [
+        {
+          id: 'e3',
+          nombre: 'Daniel',
+          apellido: 'Cruz',
+          activo: false,
+          rol: 'Project Manager'
+        },
+      ],
+      fechaVencimiento: '2026-12-05',
+    },
+    {
+      id: 'c-limite',
+      nombre: 'Caso límite',
+      tipo: 'Banca',
+      colaboradores: [
+        {
+          id: 'e4',
+          nombre: 'Rosa',
+          apellido: 'Salas',
+          activo: true,
+          rol: 'UX Designer'
+        },
+      ],
+      fechaVencimiento: '2027-01-06',
+    }
+  ]
