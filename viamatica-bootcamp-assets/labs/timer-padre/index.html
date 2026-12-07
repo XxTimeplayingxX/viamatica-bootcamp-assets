@@ -1,0 +1,34 @@
+<section class="lab-panel">
+
+  <h2 class="lab-title">
+    Contador y ciclo de vida
+  </h2>
+
+  <p class="lab-description">
+    Demostración de ngOnInit y ngOnDestroy.
+  </p>
+
+  <button
+    class="lab-button"
+    (click)="mostrar = !mostrar"
+  >
+    {{ mostrar ? 'Ocultar contador' : 'Mostrar contador' }}
+  </button>
+
+  <div class="timer-container">
+
+    @if (mostrar) {
+
+      <app-counter />
+
+    } @else {
+
+      <p class="empty-message">
+        El contador está destruido.
+      </p>
+
+    }
+
+  </div>
+
+</section>

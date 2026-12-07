@@ -1,0 +1,23 @@
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.total {
+  background: var(--primary);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.total strong {
+  font-size: 32px;
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

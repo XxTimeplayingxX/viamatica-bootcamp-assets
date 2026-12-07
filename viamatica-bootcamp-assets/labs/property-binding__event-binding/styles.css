@@ -1,0 +1,12 @@
+:host {
+    display: block;
+}
+
+.lab-result {
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.lab-result p {
+    margin: 4px 0;
+}
