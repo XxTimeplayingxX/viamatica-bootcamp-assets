@@ -1,0 +1,23 @@
+.sidebar {
+    width: 230px;
+    max-width: 100%;
+    padding: 20px;
+    background: var(--brand);
+    color: white;
+    border-radius: 12px;
+}
+
+.menu-item {
+    display: block;
+    padding: 12px;
+    margin-top: 8px;
+    color: #dce4e8;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.menu-item.active {
+    background: #f4ba24;
+    color: var(--brand);
+    font-weight: 600;
+}

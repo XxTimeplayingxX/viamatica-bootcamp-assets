@@ -1,0 +1,28 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.links {
+    display: flex;
+    gap: 8px;
+}
+
+.links a {
+    text-decoration: none;
+    color: var(--brand);
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.links a.active {
+    background: var(--brand);
+    color: white;
+}

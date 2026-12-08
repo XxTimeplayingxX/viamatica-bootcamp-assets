@@ -1,0 +1,12 @@
+ [
+    {
+      id: 1,
+      nombre: 'Inicio',
+      ruta: '/labs/rutas/inicio'
+    },
+    {
+      id: 2,
+      nombre: 'Clientes',
+      ruta: '/labs/rutas/clientes'
+    }
+  ]
