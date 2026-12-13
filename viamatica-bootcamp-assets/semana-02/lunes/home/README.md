@@ -1,0 +1,2 @@
+# Reto Home
+Integra el servicio y el grid para mostrar los 12 colaboradores. Filtra por texto y estado simultáneamente. Los contadores representan el conjunto completo. No modifiques el grid para adaptarlo a una entidad.

@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nombre": "Chubb",
+    "industria": "Seguros"
+  },
+  {
+    "id": 2,
+    "nombre": "Banco Pichincha",
+    "industria": "Banca"
+  },
+  {
+    "id": 3,
+    "nombre": "Produbanco",
+    "industria": "Banca"
+  },
+  {
+    "id": 4,
+    "nombre": "Claro",
+    "industria": "Telecom"
+  },
+  {
+    "id": 5,
+    "nombre": "Holcim Ecuador",
+    "industria": "Construcción"
+  },
+  {
+    "id": 6,
+    "nombre": "Pronaca",
+    "industria": "Consumo"
+  }
+]
