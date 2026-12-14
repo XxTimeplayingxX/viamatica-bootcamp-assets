@@ -1,7 +1,8 @@
 {
   "info": {
-    "name": "VmtFabric · Semana 02",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    "name": "VmtFabric · Lunes 14 · Consultas guiadas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Importa en Postman. Variables email y password: usa valores locales y nunca compartas credenciales. Login obtiene access_token. Ejecuta GET y compara resultados. POST es opcional para martes."
   },
   "variable": [
     {
@@ -44,6 +45,9 @@
         "body": {
           "mode": "raw",
           "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        },
+        "auth": {
+          "type": "noauth"
         }
       },
       "event": [
@@ -232,7 +236,10 @@
             "value": "{{publishable_key}}"
           }
         ],
-        "url": "{{base_url}}/rest/v1/clientes?select=*"
+        "url": "{{base_url}}/rest/v1/clientes?select=*",
+        "auth": {
+          "type": "noauth"
+        }
       }
     },
     {
@@ -263,6 +270,93 @@
           "raw": "{\"nombre\":\"Empresa de práctica\",\"correo\":\"prueba@example.com\",\"tarifa_mensual\":1000}"
         }
       }
+    },
+    {
+      "name": "GET columnas específicas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishable_key}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": "{{base_url}}/rest/v1/clientes?select=id,nombre,correo&order=id"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Array JSON',()=>pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET cliente inexistente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishable_key}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": "{{base_url}}/rest/v1/clientes?id=eq.999999&select=*"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Array JSON',()=>pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET asignaciones con relaciones",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "apikey",
+            "value": "{{publishable_key}}"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{access_token}}"
+          }
+        ],
+        "url": "{{base_url}}/rest/v1/clientes_colaboradores?select=id,fecha_inicio,fecha_fin,clientes(nombre),colaboradores(nombre,apellido)&order=id"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "pm.test('Array JSON',()=>pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
