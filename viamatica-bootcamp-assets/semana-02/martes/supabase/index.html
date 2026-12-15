@@ -26,21 +26,8 @@ FROM public.clientes_colaboradores a
 JOIN public.clientes c ON c.id=a.cliente_id
 JOIN public.colaboradores p ON p.id=a.colaborador_id
 ORDER BY a.id;</pre></div><div><strong>Postman · GET</strong><pre>&#123;&#123;base_url&#125;&#125;/rest/v1/clientes_colaboradores?select=id,fecha_inicio,fecha_fin,clientes!inner(nombre),colaboradores!inner(nombre,apellido)&amp;order=id.asc</pre></div></div><p>SQL devuelve columnas planas; REST devuelve objetos relacionados. RLS puede limitar relaciones.</p></article><article><h3>09 · Sin coincidencias</h3><p>Predice qué filas y propiedades obtendrás antes de ejecutar.</p><div class="pair"><div><strong>SQL Editor</strong><pre>SELECT * FROM public.clientes WHERE id=-1;</pre></div><div><strong>Postman · GET</strong><pre>&#123;&#123;base_url&#125;&#125;/rest/v1/clientes?id=eq.-1&amp;select=*</pre></div></div><p>200 y [] si la consulta autorizada no encuentra filas; no es un error HTTP.</p></article><p class="note">Si la API devuelve [] revisa filtro y RLS; si devuelve 401/403 revisa sesión y permisos. No cambies la seguridad para hacer funcionar una práctica.</p></section>
-<section id="angular"><h2>5. De Postman a Angular</h2><p>En el repositorio del profesor, HttpBootcampService ya define ClienteDto y NuevoCliente. HttpParams construye la consulta, HttpClient devuelve un Observable y el componente se suscribe.</p><pre>export interface ClienteDto &#123;
-  id: number;
-  guid: string;
-  nombre: string;
-  correo: string;
-  tarifa_mensual: number | null;
-  industria_id: number | null;
-&#125;</pre><pre>const params = new HttpParams()
-  .set('select', 'id,guid,nombre,correo,tarifa_mensual,industria_id')
-  .set('order', 'id');
-// Dentro del servicio: this.http.get&lt;ClienteDto[]&gt;(url, &#123;headers, params&#125;)</pre><pre>this.api.listar().pipe(
-  takeUntilDestroyed(this.destroyRef),
-  finalize(() =&gt; this.cargando = false)
-).subscribe(&#123;
-  next: datos =&gt; this.datos = datos,
-  error: e =&gt; this.error = this.mensaje(e)
-&#125;);</pre><p>next recibe el JSON; error recibe el fallo; complete notifica un cierre normal; finalize ejecuta limpieza incluso al cancelar. La interfaz no valida datos en ejecución. Continúa con Lab 01 GET y Lab 02 parámetros.</p></section>
+<section id="angular"><h2>5. De Postman a Angular · nivel inicial</h2><p>Hoy solo necesitamos GET, una interfaz, subscribe con next y error, y un bucle para representar clientes. Los operadores RxJS son investigación opcional.</p><pre>this.api.listar().subscribe(&#123;
+  next: datos => this.clientes.set(datos),
+  error: e => this.error.set('HTTP ' + e.status)
+&#125;);</pre><p>El array es una signal para actualizar la vista. En el HTML usa un bucle de Angular con track cliente.id. Consulta primero los endpoints de la carpeta Clase martes · GET básico.</p></section>
 <section id="reto"><h2>6. Reto sin respuesta</h2><ol><li>Consulta nombres y correos de colaboradores activos, ordenados por apellido.</li><li>Obtén los primeros dos clientes cuya tarifa sea mayor o igual a 4800.</li><li>Consulta asignaciones de un cliente específico y muestra su nombre y el del colaborador.</li><li>Compara una respuesta vacía con una petición sin JWT.</li><li>Define una interfaz para el resultado de la consulta 1 y explica cómo usarla con HttpClient.</li></ol><p>Entrega: SQL, URL REST, captura de respuesta sin credenciales y explicación de los campos. No realices escrituras en esta guía.</p></section><footer><a href="https://supabase.com/docs/guides/api">Documentación Data API</a> · <a href="https://supabase.com/docs/guides/database/secure-data">Seguridad</a> · <a href="https://docs.postgrest.org/en/stable/references/api/tables_views.html">Filtros PostgREST</a></footer></main></body></html>

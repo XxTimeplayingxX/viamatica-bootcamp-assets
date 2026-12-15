@@ -1,6 +1,16 @@
-# Lab 01 · GET con HttpClient
+# Lab 01 · Consultar clientes
 
-Consulta clientes desde el servicio. Usa subscribe con next/error, muestra loading, respuesta JSON y error. Prueba token válido, inválido y lista vacía cuando corresponda.
+Obtén todos los clientes y muestra nombre, correo e ID.
 
-## Entrega
-Copia el HTML/CSS; implementa TS y bindings. Comprueba petición en Network y anota status, URL y resultado. Nunca publiques JWT ni contraseñas.
+## Antes de programar
+En Postman ejecuta Login y la petición GET clientes. Observa el JSON, los tipos y el status. Copia únicamente tu access token al campo password local.
+
+## Implementación
+Copia HTML y CSS. Usa la interfaz ClienteDto de interfaces/cliente.interface.ts como contrato. Crea un servicio con HttpClient, llama al endpoint probado y consume su Observable mediante subscribe con next y error. Guarda los resultados y usa @for con track cliente.id para sustituir la tarjeta estática. Muestra errores y evita dobles peticiones mientras se consulta. Puedes usar signal para que la vista se actualice; no necesitas operadores RxJS.
+
+## Pruebas
+- Token válido: muestra los datos visibles y compara con Postman.
+- Token inválido: muestra el error, no conserva datos anteriores.
+- Resultado vacío: muestra un mensaje sin confundirlo con error.
+
+No compartas tokens. Investiga complete, finalize, AsyncPipe y firstValueFrom: no son obligatorios hoy.
