@@ -336,6 +336,281 @@
           }
         }
       ]
+    },
+    {
+      "name": "Guía Supabase · consultas SQL a REST",
+      "item": [
+        {
+          "name": "01 · Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?select=id,nombre,correo&order=id.asc",
+            "description": "SELECT id, nombre, correo\nFROM public.clientes\nORDER BY id;\n\nUna fila por cliente visible; solamente tres propiedades."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 · Buscar por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?id=eq.1&select=*",
+            "description": "SELECT * FROM public.clientes\nWHERE id = 1;\n\nArray de cero o una fila; eq significa igual."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 · Clientes activos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?select=id,nombre&is_active=eq.true&order=nombre.asc",
+            "description": "SELECT id, nombre FROM public.clientes\nWHERE is_active = true\nORDER BY nombre;\n\nFiltra por estado booleano."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 · Buscar por texto",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?select=id,nombre&nombre=ilike.*chubb*",
+            "description": "SELECT id, nombre FROM public.clientes\nWHERE nombre ILIKE '%chubb%';\n\nCoincidencia sin distinguir mayúsculas."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 · Tarifa y orden",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?select=nombre,tarifa_mensual&tarifa_mensual=gte.5000&order=tarifa_mensual.desc",
+            "description": "SELECT nombre, tarifa_mensual FROM public.clientes\nWHERE tarifa_mensual >= 5000\nORDER BY tarifa_mensual DESC;\n\ngte significa mayor o igual. No presupongas cuántas filas habrá."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 · Paginación",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?select=id,nombre&order=id.asc&limit=3&offset=3",
+            "description": "SELECT id, nombre FROM public.clientes\nORDER BY id LIMIT 3 OFFSET 3;\n\nSegunda página de tres registros."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 · Catálogo y detalle",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/catalogo_detalle?select=id,principal_value,value2,catalogo_padre!inner(value1)&catalogo_padre.value1=eq.INDUSTRIA&is_active=eq.true",
+            "description": "SELECT d.id, d.principal_value, d.value2\nFROM public.catalogo_detalle d\nJOIN public.catalogo_padre p ON p.id=d.catalogo_id\nWHERE p.value1='INDUSTRIA' AND d.is_active=true;\n\n!inner filtra las filas principales por la relación; REST incluye el objeto padre."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 · Asignaciones e historial",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes_colaboradores?select=id,fecha_inicio,fecha_fin,clientes!inner(nombre),colaboradores!inner(nombre,apellido)&order=id.asc",
+            "description": "SELECT a.id, c.nombre AS cliente,\n p.nombre AS colaborador, p.apellido,\n a.fecha_inicio, a.fecha_fin\nFROM public.clientes_colaboradores a\nJOIN public.clientes c ON c.id=a.cliente_id\nJOIN public.colaboradores p ON p.id=a.colaborador_id\nORDER BY a.id;\n\nSQL devuelve columnas planas; REST devuelve objetos relacionados. RLS puede limitar relaciones."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 · Sin coincidencias",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "{{publishable_key}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{base_url}}/rest/v1/clientes?id=eq.-1&select=*",
+            "description": "SELECT * FROM public.clientes WHERE id=-1;\n\n200 y [] si la consulta autorizada no encuentra filas; no es un error HTTP."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
