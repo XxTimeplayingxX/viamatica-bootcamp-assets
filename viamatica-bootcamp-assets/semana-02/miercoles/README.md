@@ -1,10 +1,3 @@
-# Miércoles 16 · RxJS, Signals, login e interceptor
-Objetivo: login y colaboradores reales sin pegar JWT manualmente. Agenda 15+30+25+20+40+15+35+45+15 = 240 min.
-- Lab 01: RxJS: of, map y tap — emisiones
-- Lab 02: Signals: set, update, computed — signals
-- Lab 03: Login con Supabase — login
-- Lab 04: Interceptor: inspeccionar Network — interceptor
-- Lab 05: Colaboradores API — colaboradores
-Postman: importa colección del miércoles, Login, GET colaboradores con estado, GET sin JWT. Compara status y JSON. El estado viene de catalogo_detalle; no se muestran asignaciones ni cédulas. Sesión en memoria; recargar exige login. Guard solo comprueba presencia del token, RLS autoriza en servidor. Cierre local no revoca tokens. No refresco automático. No desactives RLS. Extras anteriores de RxJS quedan disponibles.
-
-[Postman](./postman/vmtfabric-miercoles.collection.json)
+# Miércoles · Integración .NET y manejo de estado sin Signals
+Orden: Login preparado → interceptor → API .NET/CORS → carga/error/estado local → RxJS → BehaviorSubject/store → store API → Signals comparación.
+API en api-dotnet (un proyecto .NET 10, dos controladores GET, JWT propio, RLS intacto). Ver README de API. Postman actualizado. Spinner CSS animado, no GIF externo. Estado local usa markForCheck para Angular zoneless. Store contador root; store clientes scoped a pantalla. AsyncPipe gestiona suscripción. No Signals en ejercicios de estado. Login previo usa Signal como infraestructura existente. Comparación Signals al final. No se publica ningún token.

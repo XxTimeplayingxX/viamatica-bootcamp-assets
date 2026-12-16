@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "VmtFabric · Miércoles login y colaboradores",
+    "name": "VmtFabric · Miércoles .NET y estado",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -27,6 +27,10 @@
     {
       "key": "cliente_id",
       "value": ""
+    },
+    {
+      "key": "dotnet_url",
+      "value": "http://localhost:5080"
     }
   ],
   "item": [
@@ -60,6 +64,53 @@
               "pm.test('Login 200',()=>pm.response.to.have.status(200));",
               "if(pm.response.code===200)pm.collectionVariables.set('access_token',pm.response.json().access_token);"
             ]
+          }
+        }
+      ]
+    },
+    {
+      "name": ".NET · Passthrough",
+      "item": [
+        {
+          "name": "GET .NET clientes",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{dotnet_url}}/api/clientes"
+          }
+        },
+        {
+          "name": "GET .NET colaboradores",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}"
+              }
+            ],
+            "url": "{{dotnet_url}}/api/colaboradores"
+          }
+        },
+        {
+          "name": "GET .NET sin JWT",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{dotnet_url}}/api/clientes"
           }
         }
       ]
